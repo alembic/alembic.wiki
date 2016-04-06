@@ -23,12 +23,15 @@ Below content is based on the initial proposal by Nick Porcino with input from A
 ### Material Levels
 
 **Material 0: Lambert**
-  Property: Tags
-    A vector strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader.
 
- Property: BaseColor
-    The inherent color of a surface to be used as a modulator during shading. 
-    Default is 50% gray
+* Tags
+  * Type: string array
+  * A vector of strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader.
+
+* BaseColor
+  * Type: float32[3]
+  * Default: 0.5,0.5,0.5
+  * The inherent color of a surface to be used as a modulator during shading.
  
  Property: Emission
     A value that is to be emitted as radiance by a surface
