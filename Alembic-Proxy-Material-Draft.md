@@ -14,7 +14,7 @@ This page is dedicated to the design of an Alembic Proxy Material definition, i.
 1. Should each color property be paired with a string property to hold an optional texture path?
 
 ## Definition of Alembic Proxy Material
-Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar.
+Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
 
 ### Material Levels
 
