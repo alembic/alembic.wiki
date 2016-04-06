@@ -1,0 +1,1 @@
+This page is dedicated to design a Alembic Proxy Material definition (reserved AbcMaterial properties and their semantics) and the corresponding importer/exporter implementation guidelines.
