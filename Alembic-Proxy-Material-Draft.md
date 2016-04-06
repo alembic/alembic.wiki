@@ -7,13 +7,13 @@ This page is dedicated to the design of an Alembic Proxy Material definition, i.
 ## Preamble
 
 ### Goal
-
+Find an agreement between vendors on a common set of basic material properties with semantics and storage locations to enable preview and transportation of alembic materials between DCC apps.
 
 ### Open Issues/Questions
 (These issues are based on the initial email discussion between Lucas Miller, Nick Porcino, Pascal Mueller, Ryan Galloway, Alex Suter and Simon Haegler)
 
-1. Is "Proxy Material" the correct name?
-1. Agree on specifics of the "tags" property.
+1. Agree on official name for this schema, currently it is "Alembic Proxy Material Schema". An alternative is "Alembic Preview Material Schema".
+1. Agree on specifics of the "tags" property (see Material 0 below).
 1. Should each color property be paired with a string property to hold an optional texture path?
 1. Interplay with AbcMaterial's [existing features (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
 
