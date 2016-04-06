@@ -6,21 +6,24 @@ This page is dedicated to the design of an Alembic Proxy Material definition, i.
 
 ## Preamble
 
+### Goal
+
+
 ### Open Issues/Questions
 (These issues are based on the initial email discussion between Lucas Miller, Nick Porcino, Pascal Mueller, Ryan Galloway, Alex Suter and Simon Haegler)
 
-1. Is "Proxy Material" the correct name? E.g. for Esri CityEngine it is not just a proxy material, it would be "the only" material.
-1. Agree on specific design of the "tags" property
+1. Is "Proxy Material" the correct name?
+1. Agree on specifics of the "tags" property.
 1. Should each color property be paired with a string property to hold an optional texture path?
+1. Interplay with AbcMaterial's [existing features (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
 
-## Definition of Alembic Proxy Material
+## Definition of Alembic Proxy Material Semantics
 Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
 
 ### Material Levels
 
 **Material 0: Lambert**
- 
- Property: Tags
+  Property: Tags
     A vector strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader.
 
  Property: BaseColor
@@ -126,3 +129,5 @@ Property: Reflectivity (ignored in M2/M3)
  
  Property: DisplacementScale
     Scaling factor for displacement
+
+## Storage Location of Alembic Proxy Materials
