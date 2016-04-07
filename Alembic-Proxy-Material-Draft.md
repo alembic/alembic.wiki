@@ -16,8 +16,9 @@ The main goal is to cover the common workflow where alembic is used as a (static
 1. Should each color property be paired with a string property to hold an optional texture path?
 1. Define the interplay with [AbcMaterial's existing features] (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
 1. Why do we need to have 4 levels? Could we agree on one schema (swiss army knive style)?
+1. How to distinguish Proxy Materials from other materials?
 
-## Definition of Alembic Proxy Material Semantics
+## Definition of Alembic Proxy Material
 Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
 
 Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-animation.s3.amazonaws.com/library/s2012_pbs_disney_brdf_notes_v2.pdf)
@@ -81,9 +82,9 @@ Discussion
 
 ## Storage Location of Alembic Proxy Materials
 
-Materials shall be attached directly or via the [MaterialAssignment](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/MaterialAssignment.h). MaterialAssignments shall be used if a material instance used more than once.
+Proxy Materials shall be attached directly or via [MaterialAssignment](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/MaterialAssignment.h). MaterialAssignment shall be used if a material instance is referenced more than once. In case of MaterialAssignments, the actual Material should be stored at the first occasion, i.e. there shall be no explicit "materials list" in the tree.
 
-A proxy material shall only be attached to:
+A Proxy Material shall only be attached to:
 * [GeomBaseSchema](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcGeom/OGeomBase.h) instances (and descendants)
 * [FaceSet](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcGeom/IFaceSet.h)
 
