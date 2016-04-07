@@ -80,7 +80,14 @@ Discussion
 | displacementScale | float32 | 1.0 | Scaling factor for displacement | OK |
 
 ## Storage Location of Alembic Proxy Materials
-todo
+
+Materials shall be attached directly or via the [MaterialAssignment](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/MaterialAssignment.h). MaterialAssignments shall be used if a material instance used more than once.
+
+A proxy material shall only be attached to:
+* [GeomBaseSchema](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcGeom/OGeomBase.h) instances (and descendants)
+* [FaceSet](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcGeom/IFaceSet.h)
+
+A material attached to a FaceSet shall override an already existing material on the "parent" schema instance.
 
 ## Import/Export Behavior
 
