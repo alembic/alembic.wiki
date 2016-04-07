@@ -38,6 +38,9 @@ Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-anima
 | materialIOR | float32 | 1.0 | index of refraction, n2 in Schlick's equation | OK |
 | subsurface | float32 | 0.0 | The degree to which light scatters under the surface of a material. | OK |
 
+Discussion
+* [LM] tags could also be moved out of the actual material schema and implemented as alembic metadata/user props
+
 **Material 1 (inherits Material 0): Blinn Phong**
 
 | Name | Type | Default | Description | Status |
@@ -52,8 +55,7 @@ Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-anima
 | specular | float32 | 0.0 | Specular response to incident light | OK |
 | metallic | float32 | 0.0 | A blend between a material behaving as a dielectric material at zero, and a metal at one. | OK |
 | roughness | float32 | 0.0 | Controls diffuse and specular response. A value of zero is smooth and shiny. At one, a diffuse material will retroreflect, and the specular highlight will be very spread out. | OK |
-| clearcoat | float32 | 0.0 | A second specular highlight, much like the gloss that results from a clear 
-    coat on an automotive finish | confirm type |
+| clearcoat | float32 | 0.0 | A second specular highlight, much like the gloss that results from a clear coat on an automotive finish | confirm type |
 | clearcoatGloss | float32 | 0.0 | The glossiness of the clear coat highlight. | confirm type |
 
 **Material 3 (base Material 2): Extended PBR**
@@ -61,27 +63,21 @@ Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-anima
 | Name | Type | Default | Description | Status |
 | ---- | ---- | ------- | ----------- | ------ |
 | specularTint | float32 | 1.0 | At zero, the specular highlight will use the hue, saturation, and intensity of incoming light to color the specular response; at one, the material's base color, and the light's intensity will be used. | OK |
-| anisotropic | The degree to which the specular highlight is elongated in the direction of the local tangent basis. A mesh that does not have a tangent basis will not respond to this parameter. | OK |
-| anisotropicRotation | The degree to which the anisotropy is rotated relative to the direction of the local tangent basis. Values from zero to one are mapped to zero to two PI.
-* Sheen
-    A specular tint that appears at glancing angles on an object
-* SheenTint
-    At zero, the specular highlight will use the hue, saturation, and intensity 
-    of incoming light to color the specular response; at one, the material's 
-    base color, and the light's intensity will be used.
+| anisotropic | float32 | 0.0 | The degree to which the specular highlight is elongated in the direction of the local tangent basis. A mesh that does not have a tangent basis will not respond to this parameter. | OK |
+| anisotropicRotation | float32 | 0.0 | The degree to which the anisotropy is rotated relative to the direction of the local tangent basis. Values from zero to one are mapped to zero to two PI. | OK |
+| sheen | float32[3] | [0.0,0.0,0.0] | A specular tint that appears at glancing angles on an object | OK |
+| SheenTint | float32 | 0.0 | At zero, the specular highlight will use the hue, saturation, and intensity  of incoming light to color the specular response; at one, the material's base color, and the light's intensity will be used. | confirm description |
 
 ### Material Geometry Modifiers
-* Bump
-    A value that perturbs surface normals according to the local gradient of 
-    the property
-* ObjectSpaceNormal
-    A value that perturbs surface normals in object space
-* TangentSpaceNormal
-    A value that perturbs surface normals in a local tangent space
-* Displacement
-    Displacement of a surface relative to surface normal
-* DisplacementScale
-    Scaling factor for displacement
+(actually part of Material 0)
+
+| Name | Type | Default | Description | Status |
+| ---- | ---- | ------- | ----------- | ------ |
+| bump | string | empty | Path to texture that perturbs surface normals according to the local gradient of the property | OK |
+| objectSpaceNormal | string | empty | Path to texture that perturbs surface normals in object space | OK |
+| tangentSpaceNormal | string | empty | Path to texture that perturbs surface normals in a local tangent space | OK |
+| displacement | string | empty | Displacement of a surface relative to surface normal (displacment map). | OK |
+| displacementScale | float32 | 1.0 | Scaling factor for displacement | OK |
 
 ## Storage Location of Alembic Proxy Materials
 todo
