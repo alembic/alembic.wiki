@@ -26,54 +26,43 @@ Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-anima
 
 **Material 0: Lambert**
 
-| Prop Name | Prop Type | Default Value | Description | Status |
-| --------- | --------- | ------------- | ----------- | ------ |
-| tags      | string array | empty | A vector of strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader. | In discussion |
-| baseColor | float32[3] | [0.5,0.5,0.5] | The inherent color of a surface to be used as a modulator during shading. |
-| emission | float32[3] (?) | black/white (?) | A value that is to be emitted as radiance by a surface | Type? |
+| Name | Type | Default | Description | Status |
+| ---- | ---- | ------- | ----------- | ------ |
+| tags      | string array | empty | A vector of strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader. | in discussion |
+| baseColor | float32[3] | [0.5,0.5,0.5] | The inherent color of a surface to be used as a modulator during shading. | OK |
+| emission | float32[3] | [0.0,0.0,0.0] | A value that is to be emitted as radiance by a surface | confirm type |
 | opacity | float32 | 1.0 | The opacity of the surface | OK |
 | ambientOcclusion | float32 | 1.0 | Ambient occlusion describes the accessibility of the surface to the surrounding radiant environment and is typically used to attenuate it. It is not intended to attenuate direct illumination sources. | confirm type |
 | ambientOcclusionScale | float32 | 1.0 | The degree to which the ambient occlusion values are applied | OK |
-| interfaceIndexOfRefraction | float32| 1.0 | n1 in [Schlick's equation](https://en.wikipedia.org/wiki/Schlick%27s_approximation), typically 1.0 for air |
-| MaterialIndexOfRefraction
-  * n2 in Schlick's equation
-* Subsurface
-  * The degree to which light scatters under the surface of a material
+| interfaceIOR | float32| 1.0 | index of refraction, n1 in [Schlick's equation](https://en.wikipedia.org/wiki/Schlick%27s_approximation), typically 1.0 for air | OK |
+| materialIOR | float32 | 1.0 | index of refraction, n2 in Schlick's equation | OK |
+| subsurface | float32 | 0.0 | The degree to which light scatters under the surface of a material. | OK |
 
-**Material 1 (base Material 0): Blinn Phong**
-* SpecularExponent (ignored in M2/M3)
-  * Power of the specular exponent in the case that a Blinn/Phong BSDF is in use. 
-* Reflectivity (ignored in M2/M3)
-  The degree to which the surrounding can be reflected
+**Material 1 (inherits Material 0): Blinn Phong**
 
-**Material 2 (base Material 0): Basic PBR**
-* Specular
-    Specular response to incident light
-* Metallic
-    A blend between a material behaving as a dielectric material at zero, and a 
-    metal at one.
-* Roughness
-    Controls diffuse and specular response. A value of zero is smooth and shiny. 
-    At one, a diffuse material will retroreflect, and the specular highlight 
-    will be very spread out.
-* Clearcoat
-    A second specular highlight, much like the gloss that results from a clear 
-    coat on an automotive finish
-* ClearcoatGloss
-    The glossiness of the clear coat highlight.
+| Name | Type | Default | Description | Status |
+| ---- | ---- | ------- | ----------- | ------ |
+| specularExponent | float32 | 1.0 | Power of the specular exponent in the case that a Blinn/Phong BSDF is in use. (ignored in M2/M3) | OK |
+| reflectivity | float32 | 0.0 | The degree to which the surrounding can be reflected (ignored in M2/M3). | OK |
+  
+**Material 2 (inherits Material 0): Basic PBR**
+
+| Name | Type | Default | Description | Status |
+| ---- | ---- | ------- | ----------- | ------ |
+| specular | float32 | 0.0 | Specular response to incident light | OK |
+| metallic | float32 | 0.0 | A blend between a material behaving as a dielectric material at zero, and a metal at one. | OK |
+| roughness | float32 | 0.0 | Controls diffuse and specular response. A value of zero is smooth and shiny. At one, a diffuse material will retroreflect, and the specular highlight will be very spread out. | OK |
+| clearcoat | float32 | 0.0 | A second specular highlight, much like the gloss that results from a clear 
+    coat on an automotive finish | confirm type |
+| clearcoatGloss | float32 | 0.0 | The glossiness of the clear coat highlight. | confirm type |
 
 **Material 3 (base Material 2): Extended PBR**
-* SpecularTint
-    At zero, the specular highlight will use the hue, saturation, and intensity 
-    of incoming light to color the specular response; at one, the material's 
-    base color, and the light's intensity will be used.
-* Anisotropic
-    The degree to which the specular highlight is elongated in the direction of 
-    the local tangent basis. A mesh that does not have a tangent basis will not 
-    respond to this parameter.
-* AnisotropicRotation
-    The degree to which the anisotropy is rotated relative to the direction of the
-    local tangent basis. Values from zero to one are mapped to zero to two PI.
+
+| Name | Type | Default | Description | Status |
+| ---- | ---- | ------- | ----------- | ------ |
+| specularTint | float32 | 1.0 | At zero, the specular highlight will use the hue, saturation, and intensity of incoming light to color the specular response; at one, the material's base color, and the light's intensity will be used. | OK |
+| anisotropic | The degree to which the specular highlight is elongated in the direction of the local tangent basis. A mesh that does not have a tangent basis will not respond to this parameter. | OK |
+| anisotropicRotation | The degree to which the anisotropy is rotated relative to the direction of the local tangent basis. Values from zero to one are mapped to zero to two PI.
 * Sheen
     A specular tint that appears at glancing angles on an object
 * SheenTint
