@@ -20,34 +20,22 @@ The main goal is to cover the common workflow where alembic is used as a (static
 ## Definition of Alembic Proxy Material Semantics
 Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
 
+Note: Materials 2/3 are based on [Burley 2012 (Disney PBS)](https://disney-animation.s3.amazonaws.com/library/s2012_pbs_disney_brdf_notes_v2.pdf)
+
 ### Material Levels
 
 **Material 0: Lambert**
-* Tags
-  * Type: string array
-  * Default: empty
-  * Desc: A vector of strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader.
-  * Comments:
-    * foo
-* BaseColor
-  * Type: float32[3]
-  * Default: 0.5,0.5,0.5
-  * The inherent color of a surface to be used as a modulator during shading.
-* Emission
-  * Type: float32[3] ???
-  * Default: black/white???
-  * A value that is to be emitted as radiance by a surface
-* Opacity
-  * Type: float32
-  * Default: 1.0
-  * The opacity of the surface
-* AmbientOcclusion
-  * Ambient occlusion describes the accessibility of the surface to the surrounding radiant environment and is typically used to attenuate it. It is not intended to attenuate direct illumination sources.
-* AmbientOcclusionScale
-  * The degree to which the ambient occlusion values are applied
-* InterfaceIndexOfRefraction
-  * n1 in Schlick's equation, typically 1.0 for air
-* MaterialIndexOfRefraction
+
+| Prop Name | Prop Type | Default Value | Description | Status |
+| --------- | --------- | ------------- | ----------- | ------ |
+| tags      | string array | empty | A vector of strings to be interpreted in an application specific way. For example, a tag might be "brick" which could invoke a special lambertBrick shader. | In discussion |
+| baseColor | float32[3] | [0.5,0.5,0.5] | The inherent color of a surface to be used as a modulator during shading. |
+| emission | float32[3] (?) | black/white (?) | A value that is to be emitted as radiance by a surface | Type? |
+| opacity | float32 | 1.0 | The opacity of the surface | OK |
+| ambientOcclusion | float32 | 1.0 | Ambient occlusion describes the accessibility of the surface to the surrounding radiant environment and is typically used to attenuate it. It is not intended to attenuate direct illumination sources. | confirm type |
+| ambientOcclusionScale | float32 | 1.0 | The degree to which the ambient occlusion values are applied | OK |
+| interfaceIndexOfRefraction | float32| 1.0 | n1 in [Schlick's equation](https://en.wikipedia.org/wiki/Schlick%27s_approximation), typically 1.0 for air |
+| MaterialIndexOfRefraction
   * n2 in Schlick's equation
 * Subsurface
   * The degree to which light scatters under the surface of a material
