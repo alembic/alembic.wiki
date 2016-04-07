@@ -1,21 +1,21 @@
 (WORK/EDITING IN PROGRESS)
 
-# Alembic Proxy Material Standardization Effort
+# Alembic Proxy Material Specification Effort
 
-This page is dedicated to the design of an Alembic Proxy Material definition, i.e. to come up with a set of reserved AbcMaterial properties, their semantics and the corresponding importer/exporter implementation guidelines (i.e. where to expect/attach the AbcMaterial instances in the node hierarchy).
+## Motivation and Goal
 
-## Preamble
+This document is dedicated to the specification of an "Alembic Proxy Material", i.e. to come up with a set of reserved [AbcMaterial](https://github.com/alembic/alembic/tree/master/lib/Alembic/AbcMaterial) properties, their semantics and the expected importer/exporter behavior (i.e. where to expect/attach the AbcMaterial instances in the alembic node tree).
 
-### Goal
-Design the specification of a common set of material properties with semantics and storage locations to enable preview and transportation of alembic materials between DCC apps.
+The main goal is to cover the common workflow where alembic is used as a (static) geometry asset transfer format (in contrast to its main purpose of transferring baked animations). A commonly agreed upon material for this case allows DCC tools (Autodesk Maya, SideEffects Houdini, Esri CityEngine, ...) and preview apps (OSX Finder Preview, ...) to exchange/display nicely shaded geometry without having to rely on "glue code" to interprete/reassign the material properties.
 
-### Open Issues/Questions
+## Open Issues/Questions
 (These issues are based on the initial email discussion between Lucas Miller, Nick Porcino, Pascal Mueller, Ryan Galloway, Alex Suter and Simon Haegler)
 
-1. Agree on official name for this schema, currently it is "Alembic Proxy Material Schema". An alternative is "Alembic Preview Material Schema".
+1. Agree on an official name for this schema, currently it is "Alembic Proxy Material Schema". An alternative is "Alembic Preview Material Schema".
 1. Agree on specifics of the "tags" property (see Material 0 below).
 1. Should each color property be paired with a string property to hold an optional texture path?
-1. Interplay with AbcMaterial's [existing features (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
+1. Define on the interplay with [AbcMaterial's existing features] (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
+1. Why do we need to have 4 levels? Could we agree on one schema (swiss army knive style)?
 
 ## Definition of Alembic Proxy Material Semantics
 Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
