@@ -1,5 +1,3 @@
-(WORK/EDITING IN PROGRESS)
-
 # Alembic Proxy Material Specification Effort
 
 ## Motivation and Goal
