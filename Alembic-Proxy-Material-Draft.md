@@ -89,11 +89,3 @@ A Proxy Material shall only be attached to:
 * [FaceSet](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcGeom/IFaceSet.h)
 
 A material attached to a FaceSet shall override an already existing material on the "parent" schema instance.
-
-## Import/Export Behavior
-
-## Importer
-todo: pseudo-code for alembic importer behavior regarding the proxy material
-
-### Exporter
-todo: pseudo-code for alembic exporter behavior regarding the proxy material
