@@ -13,12 +13,15 @@ The main goal is to cover the common workflow where alembic is used as a (static
 1. Agree on specifics of the "tags" property (see Material 0 below).
 1. Should each color property be paired with a string property to hold an optional texture path?
   - SH: i propose YES
+  - Lucas: Are there other properties that would benefit from the optional texture path?
 1. Define the interplay with [AbcMaterial's existing features (target, shader type)](https://github.com/alembic/alembic/blob/master/lib/Alembic/AbcMaterial/OMaterial.h#L96)
   - SH: i propose "ProxyMaterial" as target, "surface" as shader type. shader name should be kept open to actually link compatible shaders in the importing tool
 1. Why do we need to have 4 levels? Could we agree on one schema (swiss army knive style)?
   - SH: i propose to just use "Material 3" below
+  - Lucas: A problem can occur if they fill in some properties that aren't compatible with each other.  This can most likely be solved by the output side being clever.  If we went with one material, we'd want some convenience functions on the input side like isLambert.
 1. How to distinguish Proxy Materials from other materials?
   - SH: simply check the material target for "ProxyMaterial"
+  - Lucas: Yup, the material target is the place to do this.  "abcProxy" or "abcPreview" are also good target names
 
 ## Definition of Alembic Proxy Material
 Below content is based on the initial proposal by Nick Porcino with input from Apple and Pixar. The idea is to collect comments/complaints/whishes for each property...
