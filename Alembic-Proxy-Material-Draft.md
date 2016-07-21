@@ -72,7 +72,7 @@ Discussion
 | anisotropic | float32 | 0.0 | The degree to which the specular highlight is elongated in the direction of the local tangent basis. A mesh that does not have a tangent basis will not respond to this parameter. | OK |
 | anisotropicRotation | float32 | 0.0 | The degree to which the anisotropy is rotated relative to the direction of the local tangent basis. Values from zero to one are mapped to zero to two PI. | OK |
 | sheen | float32[3] | [0.0,0.0,0.0] | A specular tint that appears at glancing angles on an object | OK |
-| SheenTint | float32 | 0.0 | At zero, the specular highlight will use the hue, saturation, and intensity  of incoming light to color the specular response; at one, the material's base color, and the light's intensity will be used. | confirm description |
+| sheenTint | float32 | 0.0 | At zero, the specular highlight will use the hue, saturation, and intensity  of incoming light to color the specular response; at one, the material's base color, and the light's intensity will be used. | confirm description |
 
 ### Material Geometry Modifiers
 (actually part of Material 0)
