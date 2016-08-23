@@ -16,7 +16,7 @@ In v2, we reduce the 4 proposed schemas down to 1 schema with mandatory and opti
 * Properties in _italic_ shall be _mandatory_ to write/read for exporters/importers.
 * The default values below shall approximate a white lambertian surface.
 * If a texture map property is present, its values shall override or modulate the constant value. By default, texture map paths shall be relative to their parent Alembic file. It is also legal to use URIs.
-* Per default, all maps shall connect to the main "uv" data. The properties ending with "UVSource" shall be used to redirect a map to a custom UV source stored in ArbGeomParams.
+* Per default, all maps shall connect to the main UV data. The properties ending with "UVSource" shall be used to redirect a map to a custom UV source stored in ArbGeomParams. If a mesh does not contain a required UV source, the client shall fall back to the main UV data.
 * Strings shall be UTF-8 encoded.
 
 | Name                     | Type       | Default        | Description | Source |
