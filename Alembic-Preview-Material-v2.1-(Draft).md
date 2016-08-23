@@ -1,5 +1,3 @@
-# Alembic Preview Material Specification v2.1 (Draft)
-
 Previous revisions:
 * https://github.com/alembic/alembic/wiki/Alembic-Preview-Material-Draft-v2
 * https://github.com/alembic/alembic/wiki/Alembic-Proxy-Material-Draft-v1
