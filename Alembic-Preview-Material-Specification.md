@@ -1,4 +1,4 @@
-Current version: 3
+Current version: 4
 
 ## Introduction
 
@@ -19,7 +19,7 @@ In v2, we reduce the 4 proposed schemas down to 1 schema with mandatory and opti
 
 | Name                     | Type       | Default        | Description | Source |
 | ------------------------ | ---------- | -------------- | ----------- | ------ |
-| _version_                | uint8      | 3              | The version of this preview material schema. | |
+| _version_                | uint16     | 4              | The version of this preview material schema. | |
 | _baseColor_              | float32[3] | [1.0,1.0,1.0]  | The inherent color of a surface to be used as a modulator during shading. | 1, 2 |
 | baseColorMap             | string     | <empty>        | | |
 | baseColorMapUVSource     | string     | "uv"           | The uv source for baseColorMap. | |
