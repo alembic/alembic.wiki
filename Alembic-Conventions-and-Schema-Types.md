@@ -1,17 +1,18 @@
-Right handed coordinate system.
-clockwise polygon winding order.
-Positive Y axis is up.
-Camera (and lights when applicable) looks down the negative Z axis.
+## Conventions:
+  * Right handed coordinate system.
+  * clockwise polygon winding order.
+  * Positive Y axis is up.
+  * Camera (and lights when applicable) looks down the negative Z axis.
 
-Schema notes:
+## Schema notes:
 
-Transform
+### Transform
 The AbcGeom Transform class (OXform/IXform) has these attributes:
   * ops - One or more operations of translation, scale, rotation, or 4x4 Rotation is angle in degrees and axis of rotation. Operations can optionally indicate a hint (e.g. for Maya to record hinting for pivot behavior).
   * inherits - Does this transform concatenate or ignore the transforms of its parents.
   * childBounds - (optional) The bounding volume, including all sub objects.
 
-Points
+### Points
 The AbcGeom Points class has these attributes:
   * P - the positions of each point
   * ids - for each P a 64bit unsigned integer that can be used to identify a Point.
@@ -19,7 +20,7 @@ The AbcGeom Points class has these attributes:
   * childBounds - The bounding volume, including all subobjects
   * velocities - (optional) per point value is in units/second
 
-Curves
+### Curves
 The AbcGeom Curves class has these attributes:
   * type - linear, cubic or variable order (for all curves in object)
   * wrap - periodic or non-periodic (for all curves in object)
@@ -36,7 +37,7 @@ The AbcGeom Curves class has these attributes:
   * selfBounds - The bounding volume for just this object
   * childBounds - (optional) The bounding volume, including all subobjects
 
-PolyMesh
+### PolyMesh
 The AbcGeom PolyMesh class has these attributes:
   * faceCounts - for each face the count of vertices that make up the face
   * faceIndices - for each vertex of each face the slot in P for the vertex
@@ -48,7 +49,7 @@ The AbcGeom PolyMesh class has these attributes:
   * facesets - (optional) named sets of faces from this mesh
   * velocities - (optional) per point value is in units/second
 
-SubD
+### SubD
 The AbcGeom SubD class has these attributes:
   * faceCounts - for each face, the count of vertices that make up the face
   * faceIndices - for each vertex the slot in P for the vertex's coordinates
@@ -62,12 +63,12 @@ The AbcGeom SubD class has these attributes:
   * velocities - (optional) value is in units/second
   * scheme - (optional) subdivision scheme used, defaults to catmull-clark
 
-FaceSet
+### FaceSet
 The Abc FaceSet class can be created as part of a SubD or PolyMesh and has these attributes:
   * faceNumbers - the faces from the SubD or PolyMesh that are in this faceset
   * selfBounds - (optional) The bounding volume representing all faces for this object.
 
-NuPatch
+### NuPatch
 The AbcGeom NuPatch class has these attributes:
   * nucvs - the number of CVs in the u direction
   * nvcvs - the number of CVs in the v direction
@@ -85,7 +86,7 @@ The AbcGeom NuPatch class has these attributes:
 
 Additionally, the NURBS objects will contain TrimCurves which may contain zero or more trim curves. The path is composed of segments in the u direction and then the v direction.
 
-Camera
+### Camera
 The Abc Camera class has these attributes:
   * focalLength (mm)
   * horizontalAperture/verticalAperture dimensions (cm)
@@ -99,7 +100,7 @@ The Abc Camera class has these attributes:
   * shutterOpen/shutterClose: these would be frame-relative values, in seconds (secs.)
   * near/far clipping planes
 
-Light
+### Light
 The attributes of the Abc Light class are to be expressed via an attached AbcMaterial. The other optional attributes on the light include:
   * childBounds - (optional) The bounding volume, including all subobjects
   * camera - (optional) An Abc Camera.
