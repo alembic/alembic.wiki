@@ -1,6 +1,7 @@
 # Intro
 
 Ogawa is a little-endian binary file format created for efficient deferred multi-threaded data reading.
+It's name is Japanese in origin derived from a common Japanese surname (so as to appear simple and unremarkable), and small river (or stream) meant to invoke the hope of speed and efficiency.
 
 # Header
 
