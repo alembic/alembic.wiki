@@ -53,7 +53,8 @@ The AbcGeom PolyMesh class has these properties:
 The AbcGeom SubD class has these properties:
   * faceCounts - for each face, the count of vertices that make up the face
   * faceIndices - for each vertex the slot in P for the vertex's coordinates
-  * P - vertex coordinates * creases - (optional) creased edges
+  * P - vertex coordinates 
+  * creases - (optional) creased edges
   * corners - (optional) vertexes that are corners
   * holes - (optional) regions to remove from the surface
   * uv - (optional) u-v coordinates
